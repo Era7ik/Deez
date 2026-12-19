@@ -1,0 +1,11 @@
+# Ignore everything, then re-include only what is in the submission archive
+*
+!.gitignore
+!DLC_A1.ipynb
+!DLC_A1_Report.pdf
+!README.md
+!requirements.txt
+!artifacts/
+!artifacts/*
+!figures/
+!figures/*
