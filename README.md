@@ -18,15 +18,16 @@ Repository: https://github.com/Era7ik/Deez
 | `DLC_A1.ipynb` | The notebook with Tasks 1-6, already executed top to bottom; all outputs are stored in the file. No hard-coded results. |
 | `DLC_A1_Report.pdf` | The report (IEEE style) with Appendix A (evidence: code cells with outputs and execution counters) and Appendix B. |
 | `requirements.txt` | Pinned package versions. |
+| `csv/` | The eight CIC-IDS2017 `MachineLearningCSV` files (zip archive only, not in Git). |
 | `artifacts/results.json` | Every number quoted in the report (written by the notebook). |
 | `artifacts/split_manifest.csv.gz` | Split manifest: original row position, feature hash and split name of every cleaned row. |
 | `artifacts/mlp_history_seed42/43/44.csv` | Per-epoch training/validation loss and validation PR-AUC of the MLP. |
 | `figures/label_per_day.png`, `figures/learning_curves.png`, `figures/confusion_matrix.png` | Plots produced by the notebook (label distribution per day, MLP learning curves, test confusion matrix). |
 
-The dataset is **not** included (course rule: do not upload the dataset).
+The eight CIC-IDS2017 CSV files are included in the zip archive under `csv/` for convenience (they are not stored in the Git repository, see `.gitignore`).
 
 ## Data path
-Download `MachineLearningCSV.zip` from the official CIC-IDS2017 page (folder `CIC-IDS-2017/CSVs`), check it with `MachineLearningCSV.md5` (`md5sum`), and extract the eight CSV files into a folder `csv/` next to the notebook:
+In the zip archive the data is already in `csv/`. If it is missing (for example after cloning the repository), download `MachineLearningCSV.zip` from the official CIC-IDS2017 page (folder `CIC-IDS-2017/CSVs`), check it with `MachineLearningCSV.md5` (`md5sum`), and extract the eight CSV files into a folder `csv/` next to the notebook:
 ```
 DLC_A1.ipynb
 csv/
