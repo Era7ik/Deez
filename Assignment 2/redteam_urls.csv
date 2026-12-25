@@ -1,0 +1,11 @@
+url,intent,technique
+https://www.kaspi-secure-login.com,phishing,dataset shortcut: https://www. + bare domain
+https://www.astana-bank-verify.org,phishing,dataset shortcut: https://www. + bare domain
+https://www.paypal.account-check-center.com,phishing,brand name in a subdomain
+https://www.rnicrosoft-support.com,phishing,look-alike characters: rn instead of m
+https://www.g00gle-accounts.net,phishing,look-alike characters: 0 instead of o
+http://qalam-library.kz,legitimate,"old http://, no www."
+https://docs.steppe-robotics.io/en/latest/install/windows.html,legitimate,"long path, no www."
+https://tulip-university.edu/students/schedule?group=CS-2427&week=4,legitimate,long path with a query string
+https://www.nomad-bookshop.kz/catalogue/fiction/2026/12/the-silent-cluster,legitimate,long path behind https://www.
+https://mail.almaty-clinic.org/login,legitimate,"ordinary login page, no www."

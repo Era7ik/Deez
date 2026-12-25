@@ -1,0 +1,159 @@
+{
+ "stats": {
+  "blocks": 150000,
+  "anomalies": 4392,
+  "anomaly_share": 0.02928,
+  "median_len": 19.0,
+  "p95_len": 28.0,
+  "max_len": 298,
+  "distinct_events": 29,
+  "distinct_sequences": 7988,
+  "all_blocks": 575061
+ },
+ "split": {
+  "train": {
+   "blocks": 105000,
+   "anomalies": 3074
+  },
+  "val": {
+   "blocks": 22500,
+   "anomalies": 659
+  },
+  "test": {
+   "blocks": 22500,
+   "anomalies": 659
+  }
+ },
+ "seen": {
+  "seen in train": {
+   "blocks": 21642.0,
+   "share": 0.9619,
+   "anomalies": 492.0,
+   "anomaly_share": 0.0227
+  },
+  "unseen": {
+   "blocks": 858.0,
+   "share": 0.0381,
+   "anomalies": 167.0,
+   "anomaly_share": 0.1946
+  }
+ },
+ "setup": {
+  "V": 31,
+  "L": 50,
+  "cut": {
+   "train": 9.523809523809524e-05,
+   "val": 0.00017777777777777779,
+   "test": 0.0002666666666666667
+  },
+  "cut_anomalies_train": 0.0006506180871828237
+ },
+ "rnn_params": 21553,
+ "rnn_train": {
+  "best_epoch": 9,
+  "epochs_run": 10,
+  "val_pr_auc": 0.9930368864538873,
+  "pos_weight": 33.157447814941406
+ },
+ "test": {
+  "all blocks | Counts + LogReg": {
+   "PR_AUC": 0.9508499870952399,
+   "F1": 0.9791356184798808,
+   "precision": 0.9619326500732065,
+   "recall": 0.9969650986342944,
+   "FPR": 0.0011904216839888284,
+   "TN": 21815.0,
+   "FP": 26.0,
+   "FN": 2.0,
+   "TP": 657.0
+  },
+  "all blocks | LSTM": {
+   "PR_AUC": 0.9984104848521831,
+   "F1": 0.9854628921193573,
+   "precision": 0.9938271604938271,
+   "recall": 0.9772382397572079,
+   "FPR": 0.0001831417975367428,
+   "TN": 21837.0,
+   "FP": 4.0,
+   "FN": 15.0,
+   "TP": 644.0
+  },
+  "unseen sequences | Counts + LogReg": {
+   "PR_AUC": 0.8901174917938065,
+   "F1": 0.9401709401709402,
+   "precision": 0.8967391304347826,
+   "recall": 0.9880239520958084,
+   "FPR": 0.027496382054992764,
+   "TN": 672.0,
+   "FP": 19.0,
+   "FN": 2.0,
+   "TP": 165.0
+  },
+  "unseen sequences | LSTM": {
+   "PR_AUC": 0.986150389448337,
+   "F1": 0.9604863221884499,
+   "precision": 0.9753086419753086,
+   "recall": 0.9461077844311377,
+   "FPR": 0.005788712011577424,
+   "TN": 687.0,
+   "FP": 4.0,
+   "FN": 9.0,
+   "TP": 158.0
+  }
+ },
+ "thresholds": {
+  "Counts + LogReg": 0.7160096691852338,
+  "LSTM": 0.9899194240570068
+ },
+ "test_alert_rate": 0.0288,
+ "order": {
+  "original order": {
+   "PR_AUC": 0.9984104848521831,
+   "F1": 0.9854628921193573,
+   "precision": 0.9938271604938271,
+   "recall": 0.9772382397572079,
+   "FPR": 0.0001831417975367428,
+   "TN": 21837.0,
+   "FP": 4.0,
+   "FN": 15.0,
+   "TP": 644.0
+  },
+  "shuffled order": {
+   "PR_AUC": 0.0599980805218137,
+   "F1": 0.08457014841781015,
+   "precision": 0.04505669385319276,
+   "recall": 0.6874051593323217,
+   "FPR": 0.43958609953756694,
+   "TN": 12240.0,
+   "FP": 9601.0,
+   "FN": 206.0,
+   "TP": 453.0
+  }
+ },
+ "blocks": [
+  {
+   "id": "blk_-1754560318630976998",
+   "score": 0.9998871088027954,
+   "base": 0.9999995849266294,
+   "events": "E5 E5 E22 E7",
+   "seen": true
+  },
+  {
+   "id": "blk_8380432363569920916",
+   "score": 0.999846339225769,
+   "base": 0.9987119496098033,
+   "events": "E5 E5 E5 E22 E11 E9 E11 E9 E11 E9 E26 E26 E26 E23 E23 E23 E21 E21 E20 E21",
+   "seen": true
+  },
+  {
+   "id": "blk_813175694343462721",
+   "score": 0.11252839118242264,
+   "base": 0.999996166344237,
+   "events": "E5 E22 E5 E5 E11 E9 E11 E9 E11 E9 E26 E26 E26 E25 E18 E29 E25 E18 E5 E6 E16 E26 E26 E21",
+   "seen": false
+  }
+ ],
+ "missed_total": 15,
+ "detected_total": 644,
+ "missed_with_normal_twin": 0
+}

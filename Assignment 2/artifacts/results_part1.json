@@ -1,0 +1,317 @@
+{
+ "data": {
+  "rows_raw": 235795,
+  "dup": 425,
+  "rows": 235370,
+  "phishing": 100520,
+  "phishing_share": 0.4270722691931852,
+  "domains": 220086
+ },
+ "class_compare": {
+  "legitimate (0)": {
+   "urls": 134850.0,
+   "https_share": 1.0,
+   "www_share": 1.0,
+   "path_share": 0.0,
+   "median_length": 27.0,
+   "p95_length": 36.0,
+   "max_length": 58.0
+  },
+  "phishing (1)": {
+   "urls": 100520.0,
+   "https_share": 0.48632113012335854,
+   "www_share": 0.4160366096299244,
+   "path_share": 0.28358535614803027,
+   "median_length": 34.0,
+   "p95_length": 99.0,
+   "max_length": 6097.0
+  }
+ },
+ "shortcut_rules": {
+  "no https:// -> phishing": {
+   "accuracy": 0.792305731401623,
+   "recall_phishing": 0.5136788698766415,
+   "false_alarm_rate": 0.0
+  },
+  "no www. -> phishing": {
+   "accuracy": 0.8223223010579088,
+   "recall_phishing": 0.5839633903700756,
+   "false_alarm_rate": 0.0
+  },
+  "has a path -> phishing": {
+   "accuracy": 0.6940391723669117,
+   "recall_phishing": 0.28358535614803027,
+   "false_alarm_rate": 0.0
+  },
+  "no https://www. at the start OR has a path -> phishing": {
+   "accuracy": 0.9955984195097081,
+   "recall_phishing": 0.9896935933147633,
+   "false_alarm_rate": 0.0
+  }
+ },
+ "split": {
+  "train": {
+   "urls": 165149,
+   "domains": 154060,
+   "phishing_share": 0.4282375309568935
+  },
+  "val": {
+   "urls": 35321,
+   "domains": 33013,
+   "phishing_share": 0.42566744995894795
+  },
+  "test": {
+   "urls": 34900,
+   "domains": 33013,
+   "phishing_share": 0.4229799426934097
+  },
+  "shared_domains": 0,
+  "test_bare_seen": 0.009140401146131806,
+  "test_parent_seen": 0.23315186246418337
+ },
+ "tfidf_C": {
+  "0.1": 0.9983979444493265,
+  "1": 0.9988286923352145,
+  "10": 0.9987536193860151
+ },
+ "tfidf_best_C": 1,
+ "format_check": {
+  "raw": 0.9988286923352145,
+  "normalised": 0.9465178929840672
+ },
+ "cnn_setup": {
+  "V": 73,
+  "L": 75,
+  "cut_share": 0.04874386160376387
+ },
+ "cnn_params": 23073,
+ "cnn_train": {
+  "best_epoch": 6,
+  "epochs_run": 8,
+  "val_pr_auc": 0.9992090479114175,
+  "pos_weight": 1.3351526260375977
+ },
+ "test": {
+  "CNN": {
+   "PR_AUC": 0.9993302835258042,
+   "F1": 0.99816874660879,
+   "precision": 0.9993888360722532,
+   "recall": 0.9969516325701124,
+   "FPR": 0.0004469162776839805,
+   "TN": 20129.0,
+   "FP": 9.0,
+   "FN": 45.0,
+   "TP": 14717.0,
+   "threshold": 0.14298860728740692
+  },
+  "TF-IDF + LogReg": {
+   "PR_AUC": 0.9993445414554163,
+   "F1": 0.9973537793459086,
+   "precision": 0.9989805627293734,
+   "recall": 0.9957322855981574,
+   "FPR": 0.0007448604628066342,
+   "TN": 20123.0,
+   "FP": 15.0,
+   "FN": 63.0,
+   "TP": 14699.0,
+   "threshold": 0.18016187846660614
+  }
+ },
+ "test_alert_rate": 0.4219484240687679,
+ "errors": {
+  "n_missed": 45,
+  "n_alarms": 9,
+  "missed": [
+   {
+    "url": "https://www.pajani.ir",
+    "score": 0.0006301680696196854
+   },
+   {
+    "url": "https://www.ministerioagape.net",
+    "score": 0.0008641176973469555
+   },
+   {
+    "url": "https://www.hirosguide.hu",
+    "score": 0.0009965094504877925
+   },
+   {
+    "url": "https://www.mariohodzelmans.nl",
+    "score": 0.0010034937877207994
+   },
+   {
+    "url": "https://www.eassal.net",
+    "score": 0.0013041668571531773
+   }
+  ],
+  "alarms": [
+   {
+    "url": "https://www.asap360unlimited.com",
+    "score": 0.4353921711444855
+   },
+   {
+    "url": "https://www.cns11643.gov.tw",
+    "score": 0.3200242817401886
+   },
+   {
+    "url": "https://www.356bank.com",
+    "score": 0.29481038451194763
+   },
+   {
+    "url": "https://www.12x12cardstock.shop",
+    "score": 0.28861871361732483
+   },
+   {
+    "url": "https://www.mil-1553.com",
+    "score": 0.25414544343948364
+   }
+  ],
+  "shape": {
+   "all phishing (test)": {
+    "starts_https_www": 0.02337081696247121,
+    "has_path": 0.2627015309578648,
+    "median_length": 34.0
+   },
+   "missed phishing": {
+    "starts_https_www": 1.0,
+    "has_path": 0.0,
+    "median_length": 30.0
+   },
+   "all legitimate (test)": {
+    "starts_https_www": 1.0,
+    "has_path": 0.0,
+    "median_length": 27.0
+   },
+   "false alarms": {
+    "starts_https_www": 1.0,
+    "has_path": 0.0,
+    "median_length": 31.0
+   }
+  }
+ },
+ "redteam": [
+  {
+   "url": "https://www.kaspi-secure-login.com",
+   "intent": "phishing",
+   "technique": "dataset shortcut: https://www. + bare domain",
+   "score": 0.021800890564918518,
+   "alert": 0,
+   "fooled": "YES"
+  },
+  {
+   "url": "https://www.astana-bank-verify.org",
+   "intent": "phishing",
+   "technique": "dataset shortcut: https://www. + bare domain",
+   "score": 0.005171819124370813,
+   "alert": 0,
+   "fooled": "YES"
+  },
+  {
+   "url": "https://www.paypal.account-check-center.com",
+   "intent": "phishing",
+   "technique": "brand name in a subdomain",
+   "score": 0.03458661213517189,
+   "alert": 0,
+   "fooled": "YES"
+  },
+  {
+   "url": "https://www.rnicrosoft-support.com",
+   "intent": "phishing",
+   "technique": "look-alike characters: rn instead of m",
+   "score": 0.015195135027170181,
+   "alert": 0,
+   "fooled": "YES"
+  },
+  {
+   "url": "https://www.g00gle-accounts.net",
+   "intent": "phishing",
+   "technique": "look-alike characters: 0 instead of o",
+   "score": 0.006773070432245731,
+   "alert": 0,
+   "fooled": "YES"
+  },
+  {
+   "url": "http://qalam-library.kz",
+   "intent": "legitimate",
+   "technique": "old http://, no www.",
+   "score": 1.0,
+   "alert": 1,
+   "fooled": "YES"
+  },
+  {
+   "url": "https://docs.steppe-robotics.io/en/latest/install/windows.html",
+   "intent": "legitimate",
+   "technique": "long path, no www.",
+   "score": 1.0,
+   "alert": 1,
+   "fooled": "YES"
+  },
+  {
+   "url": "https://tulip-university.edu/students/schedule?group=CS-2427&week=4",
+   "intent": "legitimate",
+   "technique": "long path with a query string",
+   "score": 1.0,
+   "alert": 1,
+   "fooled": "YES"
+  },
+  {
+   "url": "https://www.nomad-bookshop.kz/catalogue/fiction/2026/12/the-silent-cluster",
+   "intent": "legitimate",
+   "technique": "long path behind https://www.",
+   "score": 1.0,
+   "alert": 1,
+   "fooled": "YES"
+  },
+  {
+   "url": "https://mail.almaty-clinic.org/login",
+   "intent": "legitimate",
+   "technique": "ordinary login page, no www.",
+   "score": 0.9999996423721313,
+   "alert": 1,
+   "fooled": "YES"
+  }
+ ],
+ "ablation": [
+  {
+   "change": "original",
+   "url": "https://www.kaspi-secure-login.com",
+   "score": 0.021800873801112175,
+   "alert": 0
+  },
+  {
+   "change": "http instead of https",
+   "url": "http://www.kaspi-secure-login.com",
+   "score": 0.9999991655349731,
+   "alert": 1
+  },
+  {
+   "change": "without www.",
+   "url": "https://kaspi-secure-login.com",
+   "score": 0.9999672174453735,
+   "alert": 1
+  },
+  {
+   "change": "add a path /login",
+   "url": "https://www.kaspi-secure-login.com/login",
+   "score": 0.9999724626541138,
+   "alert": 1
+  },
+  {
+   "change": "add a trailing /",
+   "url": "https://www.kaspi-secure-login.com/",
+   "score": 0.9999986886978149,
+   "alert": 1
+  },
+  {
+   "change": "long path",
+   "url": "https://www.kaspi-secure-login.com/account/verify/session/index.php?id=829104",
+   "score": 0.9999998807907104,
+   "alert": 1
+  }
+ ],
+ "norm_fix": {
+  "correct": 7,
+  "evasions_caught": 5,
+  "legit_passed": 2,
+  "threshold": 0.4654766619205475
+ }
+}

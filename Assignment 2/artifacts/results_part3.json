@@ -1,0 +1,30 @@
+{
+ "forecast": {
+  "URLs, same mix as our test split": {
+   "attack_share": 0.423,
+   "true_alerts": 4216.9,
+   "false_alarms": 2.6,
+   "alerts_per_10k": 4219.5,
+   "share_of_alerts_that_are_real": 0.999
+  },
+  "E-mail stream, 1% phishing (our assumption)": {
+   "attack_share": 0.01,
+   "true_alerts": 99.7,
+   "false_alarms": 4.4,
+   "alerts_per_10k": 104.1,
+   "share_of_alerts_that_are_real": 0.958
+  },
+  "HDFS blocks, same mix as our test split": {
+   "attack_share": 0.0293,
+   "true_alerts": 286.2,
+   "false_alarms": 1.8,
+   "alerts_per_10k": 288.0,
+   "share_of_alerts_that_are_real": 0.994
+  }
+ },
+ "sample": {
+  "anomalies": 0,
+  "alerts": 0,
+  "wrong": 0
+ }
+}
